@@ -1,0 +1,189 @@
+body {
+    background-color: #F8F8F8; /* Off-white */
+    color: #000000; /* Black */
+    font-family: 'Poppins', sans-serif; /* Modern font */
+    display: flex;
+    flex-direction: column; /* Align items vertically */
+    justify-content: flex-start; /* Move content to the top */
+    align-items: center;
+    min-height: 100vh;
+    padding-top: 5vh; /* Add some padding from the top */
+    margin: 0;
+    text-align: center;
+    position: relative; /* For absolute positioning of chatbox/button */
+}
+
+.container {
+    padding: 20px;
+}
+
+h1 {
+    font-size: 12vw; /* Changed from 15vw to 12vw */
+    margin-bottom: 20px;
+    line-height: 1;
+    font-weight: 600; /* Bolder for modern look */
+}
+
+.subtitle {
+    font-size: 2vw; /* Smaller than h1, adjusts with viewport width */
+    margin-bottom: 30px;
+    font-weight: 400;
+}
+
+.attribution {
+    font-size: 1.2vw; /* Even smaller */
+    font-weight: 400;
+}
+
+.attribution a {
+    color: #0000EE; /* Blue link color */
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.attribution a:hover {
+    color: #551A8B; /* Visited link color */
+}
+
+/* Chatbox Styles */
+.chatbox-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Center the chatbox */
+    width: 500px; /* Wider */
+    height: 70vh; /* Longer (viewport height) */
+    background-color: #99A7FF; /* Changed background color */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1000;
+    border: 1px solid #ccc;
+    opacity: 0; /* Initially hidden */
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+.chatbox-container.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.chatbox-header {
+    background-color: #99A7FF; /* Changed to #99A7FF */
+    color: #ffffff;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.chatbox-header h3 {
+    margin: 0;
+    font-size: 1.2em;
+}
+
+.chatbox-close {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    filter: invert(100%); /* Make close icon white */
+}
+
+.chatbox-body {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background-color: #f9f9f9; /* Keeping this for messages background, but messages themselves will have the new color */
+    text-align: left;
+    display: flex; /* For chat bubbles alignment */
+    flex-direction: column;
+}
+
+.chatbox-body p {
+    padding: 8px 12px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    max-width: 80%;
+    word-wrap: break-word;
+    /* background-color: #99A7FF;  This is now handled by agent-message and customer-message */
+    color: #000000; /* Text color for messages */
+}
+
+.agent-message {
+    background-color: #dedddd; /* Changed to white */
+    align-self: flex-start;
+    margin-right: auto;
+    border-bottom-left-radius: 2px; /* For a sharper corner */
+}
+
+.customer-message {
+    background-color: #99A7FF; /* Blue for customer */
+    color: #ffffff;
+    align-self: flex-end;
+    margin-left: auto;
+    border-bottom-right-radius: 2px; /* For a sharper corner */
+}
+
+/* Chatbox Footer (Promptbox) Styles */
+.chatbox-footer {
+    display: flex;
+    padding: 10px 15px;
+    background-color: #f0f0f0; /* Light grey background for footer */
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    align-items: center;
+}
+
+#chat-input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1em;
+    margin-right: 10px;
+}
+
+#chat-input::placeholder {
+    color: #888;
+    font-style: italic;
+}
+
+.send-button {
+    width: 30px; /* Adjust size as needed */
+    height: 30px;
+    cursor: pointer;
+    background-color: #99A7FF; /* Changed to #99A7FF */
+    padding: 5px;
+    border-radius: 50%;
+    filter: invert(0%); /* Remove invert filter if arrow is dark, keep if arrow is light, or adjust as needed for #99A7FF background */
+}
+
+
+/* Message Button Styles */
+.message-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: #99A7FF; /* Changed background color */
+    border-radius: 50%;
+    display: flex; /* Always visible */
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.message-button .message-icon {
+    width: 35px;
+    height: 35px;
+    /* filter: invert(100%); Removed as user provided white icon */
+}
